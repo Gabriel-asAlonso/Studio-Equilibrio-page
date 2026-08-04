@@ -6,6 +6,48 @@ const baseMessage = "Olá! Gostaria de agendar uma aula experimental no Studio E
 const whatsapp = (message = baseMessage) =>
   `https://wa.me/?text=${encodeURIComponent(message)}`;
 
+type IconProps = { className?: string };
+
+function IconSpark({ className = "" }: IconProps) {
+  return (
+    <svg className={`icon ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 2c.9 5.6 3.5 8.2 9 9-5.5.8-8.1 3.4-9 9-.9-5.6-3.5-8.2-9-9 5.5-.8 8.1-3.4 9-9Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function IconChevronLeft({ className = "" }: IconProps) {
+  return (
+    <svg className={`icon ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function IconChevronRight({ className = "" }: IconProps) {
+  return (
+    <svg className={`icon ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function IconPlus({ className = "" }: IconProps) {
+  return (
+    <svg className={`icon ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IconCheck({ className = "" }: IconProps) {
+  return (
+    <svg className={`icon ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 const EQ_USERS_KEY = "equilibrio_users";
 const EQ_SESSION_KEY = "equilibrio_session_cpf";
 const EQ_TRIALS_KEY = "equilibrio_trial_cpfs";
@@ -37,14 +79,14 @@ const faqs = [
 ];
 
 const testimonials = [
-  { name: "Marina L.", role: "Pilates individual", text: "Cheguei sem nenhuma prática e hoje sinto meu corpo muito mais forte, alinhado e presente no dia a dia." },
-  { name: "Carolina R.", role: "Pilates em grupo", text: "O acompanhamento próximo faz toda a diferença. Sinto que cada aula é pensada para o meu momento." },
-  { name: "Beatriz S.", role: "Pilates duo", text: "Praticar com minha irmã e ainda assim receber atenção individual foi exatamente o que eu procurava." },
-  { name: "Ana C.", role: "Pilates individual", text: "Nunca imaginei que cuidar da postura pudesse ser tão prazeroso. A equipe entende o que eu preciso." },
-  { name: "Juliana P.", role: "Pilates em grupo", text: "Ambiente tranquilo, turma pequena e uma evolução que sinto semana após semana." },
-  { name: "Fernanda M.", role: "Pilates duo", text: "Recuperei mobilidade que achava que tinha perdido. Recomendo de olhos fechados." },
-  { name: "Renata S.", role: "Pilates individual", text: "Aqui me tratam como pessoa, não como número. O plano é realmente feito para mim." },
-  { name: "Camila O.", role: "Pilates em grupo", text: "A evolução foi gradual e consciente, exatamente como eu precisava depois de tanto tempo parada." },
+  { name: "Marina L.", role: "Pilates individual", text: "Cheguei sem nenhuma prática e hoje sinto meu corpo muito mais forte, alinhado e presente no dia a dia.", photo: "https://randomuser.me/api/portraits/women/44.jpg" },
+  { name: "Carolina R.", role: "Pilates em grupo", text: "O acompanhamento próximo faz toda a diferença. Sinto que cada aula é pensada para o meu momento.", photo: "https://randomuser.me/api/portraits/women/68.jpg" },
+  { name: "Beatriz S.", role: "Pilates duo", text: "Praticar com minha irmã e ainda assim receber atenção individual foi exatamente o que eu procurava.", photo: "https://randomuser.me/api/portraits/women/50.jpg" },
+  { name: "Ana C.", role: "Pilates individual", text: "Nunca imaginei que cuidar da postura pudesse ser tão prazeroso. A equipe entende o que eu preciso.", photo: "https://randomuser.me/api/portraits/women/65.jpg" },
+  { name: "Juliana P.", role: "Pilates em grupo", text: "Ambiente tranquilo, turma pequena e uma evolução que sinto semana após semana.", photo: "https://randomuser.me/api/portraits/women/33.jpg" },
+  { name: "Fernanda M.", role: "Pilates duo", text: "Recuperei mobilidade que achava que tinha perdido. Recomendo de olhos fechados.", photo: "https://randomuser.me/api/portraits/women/22.jpg" },
+  { name: "Renata S.", role: "Pilates individual", text: "Aqui me tratam como pessoa, não como número. O plano é realmente feito para mim.", photo: "https://randomuser.me/api/portraits/women/56.jpg" },
+  { name: "Camila O.", role: "Pilates em grupo", text: "A evolução foi gradual e consciente, exatamente como eu precisava depois de tanto tempo parada.", photo: "https://randomuser.me/api/portraits/women/12.jpg" },
 ];
 
 const weekdays = [
@@ -375,7 +417,7 @@ export default function Home() {
       <header className={`site-header ${scrolled ? "has-shadow" : ""}`}>
         <div className="header-inner container">
           <a className="brand" href="#inicio" aria-label="Studio Equilíbrio Pilates — início">
-            <span className="brand-name">equilíbrio<span className="brand-spark">✦</span></span>
+            <span className="brand-name">equilíbrio<span className="brand-spark"><IconSpark /></span></span>
             <span className="brand-caption">Studio de Pilates</span>
           </a>
           <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="main-nav" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
@@ -455,7 +497,7 @@ export default function Home() {
             <div className="marquee-track">
               {[0, 1, 2, 3, 4, 5, 6, 7].map((group) => (
                 <div className="marquee-group" key={group}>
-                  <span>Pilates Reformer</span><i>✦</i><span>Mat Pilates</span><i>✦</i><span>Aulas individuais</span><i>✦</i><span>Pilates em grupo</span><i>✦</i>
+                  <span>Pilates Reformer</span><i><IconSpark className="icon-spark-marquee" /></i><span>Mat Pilates</span><i><IconSpark className="icon-spark-marquee" /></i><span>Aulas individuais</span><i><IconSpark className="icon-spark-marquee" /></i><span>Pilates em grupo</span><i><IconSpark className="icon-spark-marquee" /></i>
                 </div>
               ))}
             </div>
@@ -510,7 +552,7 @@ export default function Home() {
             <div className="section-heading centered" data-reveal><p className="section-kicker">Planos de assinatura</p><h2>Um jeito de praticar que combina com <em data-reveal-word>você</em>.</h2><p>Escolha o formato ideal — do mais acessível ao mais exclusivo — e conte com orientação próxima em todos eles.</p></div>
             <div className="plan-pager" data-reveal>
               <div className="plan-row">
-                <button type="button" className="plan-arrow" onClick={() => setPlanIndex((i) => Math.max(0, i - 1))} disabled={planIndex === 0} aria-label="Plano anterior">←</button>
+                <button type="button" className="plan-arrow" onClick={() => setPlanIndex((i) => Math.max(0, i - 1))} disabled={planIndex === 0} aria-label="Plano anterior"><IconChevronLeft /></button>
                 <div className="plan-viewport">
                   <article className={`class-card plan-card ${activePlan.tag === "Exclusivo" ? "featured" : ""}`} key={activePlan.title}>
                     <span className="class-tag">{activePlan.tag}</span>
@@ -518,16 +560,16 @@ export default function Home() {
                     <h3>{activePlan.title}</h3>
                     <p className="plan-price">R$ {activePlan.price}<span>/mês</span></p>
                     <p>{activePlan.text}</p>
-                    <ul>{activePlan.details.map((d) => <li key={d}>{d}</li>)}</ul>
+                    <ul>{activePlan.details.map((d) => <li key={d}><IconSpark className="icon-spark-li" />{d}</li>)}</ul>
                     <div className="plan-card-actions">
                       <a href={whatsapp(`Olá! Gostaria de saber mais sobre o plano ${activePlan.title}.`)} target="_blank" rel="noreferrer">Tenho interesse</a>
                       <button type="button" className="plan-activate" onClick={() => handleAddPlan(activePlan.title)}>
-                        {ownedPlans.includes(activePlan.title) ? "✓ Plano na sua conta" : "Adicionar à minha conta"}
+                        {ownedPlans.includes(activePlan.title) ? <><IconCheck className="icon-check-inline" /> Plano na sua conta</> : "Adicionar à minha conta"}
                       </button>
                     </div>
                   </article>
                 </div>
-                <button type="button" className="plan-arrow" onClick={() => setPlanIndex((i) => Math.min(plans.length - 1, i + 1))} disabled={planIndex === plans.length - 1} aria-label="Próximo plano">→</button>
+                <button type="button" className="plan-arrow" onClick={() => setPlanIndex((i) => Math.min(plans.length - 1, i + 1))} disabled={planIndex === plans.length - 1} aria-label="Próximo plano"><IconChevronRight /></button>
               </div>
               <div className="plan-dots">
                 {plans.map((p, i) => (
@@ -541,7 +583,7 @@ export default function Home() {
 
         <section className="care section">
           <div className="container care-grid">
-            <div className="care-quote" data-reveal><span className="big-spark">✦</span><blockquote>&ldquo;Não é sobre fazer mais. É sobre se movimentar <em data-reveal-word>melhor</em>, com presença e intenção.&rdquo;</blockquote></div>
+            <div className="care-quote" data-reveal><span className="big-spark"><IconSpark /></span><blockquote>&ldquo;Não é sobre fazer mais. É sobre se movimentar <em data-reveal-word>melhor</em>, com presença e intenção.&rdquo;</blockquote></div>
             <div className="care-values" data-reveal>
               <p className="section-kicker light">Nosso jeito de cuidar</p>
               <div><span>01</span><h3>Escuta verdadeira</h3><p>Cada pessoa chega com uma história e um objetivo diferente.</p></div>
@@ -556,7 +598,7 @@ export default function Home() {
             <div className="section-heading centered" data-reveal>
               <p className="section-kicker">Palavra de quem pratica</p>
               <h2>Resultados que se sentem <em data-reveal-word>por si</em>.</h2>
-              <p>Histórias reais de quem transformou a rotina com o Pilates no Studio Equilíbrio.</p>
+              <p>Histórias reais de quem transformou a rotina com o Pilates no Studio Equilíbrio. <small className="photo-disclaimer">Fotos ilustrativas.</small></p>
             </div>
           </div>
           <div className="testimonial-mask" data-reveal>
@@ -568,7 +610,7 @@ export default function Home() {
                       <div className="stars" aria-hidden="true">★★★★★</div>
                       <p>&ldquo;{t.text}&rdquo;</p>
                       <footer>
-                        <span className="avatar">{t.name.charAt(0)}</span>
+                        <img className="avatar-photo" src={t.photo} alt={`Foto ilustrativa de ${t.name}`} loading="lazy" width={44} height={44} />
                         <span><strong>{t.name}</strong><em>{t.role}</em></span>
                       </footer>
                     </article>
@@ -582,7 +624,7 @@ export default function Home() {
         <section className="faq section" id="faq">
           <div className="container faq-grid">
             <div data-reveal><p className="section-kicker">Dúvidas frequentes</p><h2>Tudo o que você precisa saber antes da <em data-reveal-word>primeira aula</em>.</h2><p>Ainda ficou com alguma dúvida? Fale com a gente e teremos prazer em ajudar.</p><a className="text-link" href={whatsapp("Olá! Tenho uma dúvida sobre as aulas de Pilates.")} target="_blank" rel="noreferrer">Falar com o studio</a></div>
-            <div className="faq-list">{faqs.map(([q,a],index) => <details key={q} open={index === 0} data-reveal style={{ transitionDelay: `${index * 60}ms` }}><summary><span>{q}</span><i>+</i></summary><p>{a}</p></details>)}</div>
+            <div className="faq-list">{faqs.map(([q,a],index) => <details key={q} open={index === 0} data-reveal style={{ transitionDelay: `${index * 60}ms` }}><summary><span>{q}</span><i className="faq-icon"><IconPlus /></i></summary><p>{a}</p></details>)}</div>
           </div>
         </section>
 
@@ -679,7 +721,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer"><div className="container footer-grid"><a className="brand footer-brand" href="#inicio"><span className="brand-name">equilíbrio<span className="brand-spark">✦</span></span><span className="brand-caption">Studio de Pilates</span></a><p>Movimento, presença e cuidado<br />em cada encontro.</p><div className="footer-links"><a href="#estudio">O estúdio</a><a href="#aulas">Aulas</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a><a href={whatsapp()} target="_blank" rel="noreferrer">WhatsApp</a></div><div className="footer-bottom"><span>© 2026 Studio Equilíbrio Pilates</span><span>Site demonstrativo — personalize os dados antes de publicar ao público.</span></div></div></footer>
+      <footer className="footer"><div className="container footer-grid"><a className="brand footer-brand" href="#inicio"><span className="brand-name">equilíbrio<span className="brand-spark"><IconSpark /></span></span><span className="brand-caption">Studio de Pilates</span></a><p>Movimento, presença e cuidado<br />em cada encontro.</p><div className="footer-links"><a href="#estudio">O estúdio</a><a href="#aulas">Aulas</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a><a href={whatsapp()} target="_blank" rel="noreferrer">WhatsApp</a></div><div className="footer-bottom"><span>© 2026 Studio Equilíbrio Pilates</span><span>Site demonstrativo — personalize os dados antes de publicar ao público.</span></div></div></footer>
     </>
   );
 }
