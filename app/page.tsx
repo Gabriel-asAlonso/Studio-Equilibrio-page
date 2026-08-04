@@ -173,7 +173,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal-word]"));
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -437,7 +437,7 @@ export default function Home() {
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow">São Paulo · Brasil</p>
-            <h1 id="hero-title">Seu corpo em <em>equilíbrio</em>. Sua vida em movimento.</h1>
+            <h1 id="hero-title">Seu corpo em <em data-reveal-word>equilíbrio</em>. Sua vida em movimento.</h1>
             <p className="hero-lead">Aulas de Pilates personalizadas para você se movimentar com mais confiança, consciência e leveza.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#agendamento">Agende sua aula experimental</a>
@@ -469,7 +469,7 @@ export default function Home() {
             </div>
             <div className="about-copy" data-reveal>
               <p className="section-kicker">O Studio Equilíbrio</p>
-              <h2>Cuidado em cada detalhe. Presença em cada <em>movimento</em>.</h2>
+              <h2>Cuidado em cada detalhe. Presença em cada <em data-reveal-word>movimento</em>.</h2>
               <p className="section-lead">Mais do que um espaço para se exercitar, criamos uma experiência acolhedora, atenta e tranquila. Cada aula parte de uma escuta cuidadosa para que a prática faça sentido para você.</p>
               <p>Nossos encontros combinam os princípios do Pilates com acompanhamento próximo, equipamentos completos e turmas realmente reduzidas.</p>
               <div className="about-stats" ref={statsRef}>
@@ -484,7 +484,7 @@ export default function Home() {
         <section className="benefits section" id="beneficios">
           <div className="container">
             <div className="section-heading split-heading" data-reveal>
-              <div><p className="section-kicker light">Por que praticar</p><h2>Movimento que se reflete em toda a sua <em>rotina</em>.</h2></div>
+              <div><p className="section-kicker light">Por que praticar</p><h2>Movimento que se reflete em toda a sua <em data-reveal-word>rotina</em>.</h2></div>
               <p>O Pilates trabalha corpo e atenção de forma integrada. Com consistência e orientação, a prática pode contribuir para uma vida mais ativa e consciente.</p>
             </div>
             <div className="benefits-grid">
@@ -495,7 +495,7 @@ export default function Home() {
 
         <section className="method section">
           <div className="container method-grid">
-            <div className="method-intro" data-reveal><p className="section-kicker">Sua jornada</p><h2>Comece no seu ritmo. Evolua com <em>consciência</em>.</h2><p>Um processo simples e acompanhado desde o primeiro contato.</p><a className="text-link" href="#agendamento">Quero começar</a></div>
+            <div className="method-intro" data-reveal><p className="section-kicker">Sua jornada</p><h2>Comece no seu ritmo. Evolua com <em data-reveal-word>consciência</em>.</h2><p>Um processo simples e acompanhado desde o primeiro contato.</p><a className="text-link" href="#agendamento">Quero começar</a></div>
             <ol className="steps">
               <li data-reveal><span>01</span><div><h3>Conversa inicial</h3><p>Entendemos sua rotina, experiência e o que você busca na prática.</p></div></li>
               <li data-reveal style={{ transitionDelay: "70ms" }}><span>02</span><div><h3>Aula experimental</h3><p>Você conhece o espaço, os equipamentos e sente o método na prática.</p></div></li>
@@ -507,7 +507,7 @@ export default function Home() {
 
         <section className="classes section" id="aulas">
           <div className="container">
-            <div className="section-heading centered" data-reveal><p className="section-kicker">Planos de assinatura</p><h2>Um jeito de praticar que combina com <em>você</em>.</h2><p>Escolha o formato ideal — do mais acessível ao mais exclusivo — e conte com orientação próxima em todos eles.</p></div>
+            <div className="section-heading centered" data-reveal><p className="section-kicker">Planos de assinatura</p><h2>Um jeito de praticar que combina com <em data-reveal-word>você</em>.</h2><p>Escolha o formato ideal — do mais acessível ao mais exclusivo — e conte com orientação próxima em todos eles.</p></div>
             <div className="plan-pager" data-reveal>
               <div className="plan-row">
                 <button type="button" className="plan-arrow" onClick={() => setPlanIndex((i) => Math.max(0, i - 1))} disabled={planIndex === 0} aria-label="Plano anterior">←</button>
@@ -541,7 +541,7 @@ export default function Home() {
 
         <section className="care section">
           <div className="container care-grid">
-            <div className="care-quote" data-reveal><span className="big-spark">✦</span><blockquote>&ldquo;Não é sobre fazer mais. É sobre se movimentar <em>melhor</em>, com presença e intenção.&rdquo;</blockquote></div>
+            <div className="care-quote" data-reveal><span className="big-spark">✦</span><blockquote>&ldquo;Não é sobre fazer mais. É sobre se movimentar <em data-reveal-word>melhor</em>, com presença e intenção.&rdquo;</blockquote></div>
             <div className="care-values" data-reveal>
               <p className="section-kicker light">Nosso jeito de cuidar</p>
               <div><span>01</span><h3>Escuta verdadeira</h3><p>Cada pessoa chega com uma história e um objetivo diferente.</p></div>
@@ -555,7 +555,7 @@ export default function Home() {
           <div className="container">
             <div className="section-heading centered" data-reveal>
               <p className="section-kicker">Palavra de quem pratica</p>
-              <h2>Resultados que se sentem <em>por si</em>.</h2>
+              <h2>Resultados que se sentem <em data-reveal-word>por si</em>.</h2>
               <p>Histórias reais de quem transformou a rotina com o Pilates no Studio Equilíbrio.</p>
             </div>
           </div>
@@ -581,7 +581,7 @@ export default function Home() {
 
         <section className="faq section" id="faq">
           <div className="container faq-grid">
-            <div data-reveal><p className="section-kicker">Dúvidas frequentes</p><h2>Tudo o que você precisa saber antes da <em>primeira aula</em>.</h2><p>Ainda ficou com alguma dúvida? Fale com a gente e teremos prazer em ajudar.</p><a className="text-link" href={whatsapp("Olá! Tenho uma dúvida sobre as aulas de Pilates.")} target="_blank" rel="noreferrer">Falar com o studio</a></div>
+            <div data-reveal><p className="section-kicker">Dúvidas frequentes</p><h2>Tudo o que você precisa saber antes da <em data-reveal-word>primeira aula</em>.</h2><p>Ainda ficou com alguma dúvida? Fale com a gente e teremos prazer em ajudar.</p><a className="text-link" href={whatsapp("Olá! Tenho uma dúvida sobre as aulas de Pilates.")} target="_blank" rel="noreferrer">Falar com o studio</a></div>
             <div className="faq-list">{faqs.map(([q,a],index) => <details key={q} open={index === 0} data-reveal style={{ transitionDelay: `${index * 60}ms` }}><summary><span>{q}</span><i>+</i></summary><p>{a}</p></details>)}</div>
           </div>
         </section>
@@ -590,7 +590,7 @@ export default function Home() {
           <div className="container contact-shell">
             <div className="contact-copy" data-reveal>
               <p className="section-kicker light">Seu primeiro movimento</p>
-              <h2>Agende sua aula <em>experimental</em>.</h2>
+              <h2>Agende sua aula <em data-reveal-word>experimental</em>.</h2>
               <p>Escolha o dia e o horário que combinam com sua rotina. Você recebe a confirmação e pode ajustar tudo pelo WhatsApp.</p>
               <p>Para garantir que todo mundo aproveite a experiência, cada CPF tem direito a <strong>uma única aula experimental gratuita</strong>. Depois disso, é só escolher um dos nossos planos.</p>
             </div>
@@ -656,7 +656,7 @@ export default function Home() {
           <div className="container location-grid">
             <div className="location-info" data-reveal>
               <p className="section-kicker">Onde estamos</p>
-              <h2>Venha nos <em>conhecer</em>.</h2>
+              <h2>Venha nos <em data-reveal-word>conhecer</em>.</h2>
               <div className="location-list">
                 <div><span>Endereço</span><strong>Rua Exemplo, 123 — Vila Mariana, São Paulo — SP</strong></div>
                 <div><span>Atendimento</span><strong>Segunda a sábado, com hora marcada</strong></div>
